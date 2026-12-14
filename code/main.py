@@ -1,20 +1,27 @@
 import pandas as pd
 
-from histogram import movie_per_gender
+from cleanup import keep_only_rated_movies, remove_movies_without_genres
+from histogram import plot_movie_per_gender
+
 
 DATA_PATH = "data/"
 
-movies = pd.read_csv(DATA_PATH + "movies.csv")
-# ratings = pd.read_csv(DATA_PATH + "ratings.csv")
 
-print("Nombre de films :", len(movies))
-# print("Nombre de notes : ", len(ratings))
+def main():
+    movies = pd.read_csv(DATA_PATH + "movies.csv")
+    ratings = pd.read_csv(DATA_PATH + "ratings.csv")
+    print(f"movies.csv : {len(movies)}")
+    print(f"ratings.csv : {len(ratings)}")
 
-# Ignore les films sans genres
-movies = movies[
-    movies["genres"].notna() & (movies["genres"] != "(no genres listed)")
-]
+    movies = remove_movies_without_genres(movies)
+    print(f"movies.csv avec genre: {len(movies)}")
 
-print("Nombre de films avec genre :", len(movies))
+    plot_movie_per_gender(movies, show=False)
 
-movie_per_gender(movies)
+    movies1, ratings1 = keep_only_rated_movies(movies, ratings, data_folder=DATA_PATH)
+    print(f"movies1.csv : {len(movies1)}")
+    print(f"ratings1.csv : {len(ratings1)}")
+    
+
+if __name__ == "__main__":
+    main()
