@@ -1,20 +1,18 @@
-import pandas as pd
 from pathlib import Path
 
-from preprocessing import keep_only_rated_movies, plot_movie_per_gender, remove_movies_without_genres
+from code.features import build_content_matrix, build_user_profile
+from code.preprocessing import load_and_preprocess_data
 
 
-DATA_FOLDER = Path("data")
-OUTPUTS_FOLDER = Path("outputs")
+DATA_FOLDER = Path(__file__).parent.parent / "data"
+OUTPUTS_FOLDER = Path(__file__).parent.parent / "outputs"
 
 
 def main():
-    movies = pd.read_csv(DATA_FOLDER / "raw" / "movies.csv")
-    ratings = pd.read_csv(DATA_FOLDER / "raw" / "ratings.csv")
+    movies, ratings_train, ratings_test = load_and_preprocess_data(DATA_FOLDER)
 
-    plot_movie_per_gender(movies, show=False, output_folder=OUTPUTS_FOLDER)
-
-    movies1, ratings1 = keep_only_rated_movies(movies, ratings, data_folder=DATA_FOLDER / "processed")
+    C = build_content_matrix(movies)
+    P = build_user_profile(ratings_train, C)
 
 
 if __name__ == "__main__":
