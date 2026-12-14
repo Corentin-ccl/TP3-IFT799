@@ -1,0 +1,9 @@
+Nombre de films : 62423
+Nombre de films avec genre : 57361
+Nombre de notes :  25000095
+
+rating.csv : userId,movieId,rating,timestamp
+movies.csv : movieId,title,genres
+
+movies1.csv : 54479 films
+ratings1.csv : 24973468 notes
