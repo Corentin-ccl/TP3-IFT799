@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from src.collaborative import UserBasedCF
+from src.content_based_filter import run_content_based
 from src.evaluation import evaluate_predictions
 from src.features import build_content_matrix, build_user_profile
 from src.preprocessing import load_and_preprocess_data
@@ -15,6 +16,9 @@ def main():
 
     C = build_content_matrix(movies)
     P = build_user_profile(ratings_train, C)
+    print("Matrice de contenu (C) :")
+    print(C.head())
+    run_content_based(ratings_train, ratings_test, C, P, lams=(0, 1, 5, 20, 100), output_folder=OUTPUTS_FOLDER)
 
     cf_model = UserBasedCF(k=10, min_common=5)
     cf_model.fit(ratings_train)
