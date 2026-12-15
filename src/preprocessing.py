@@ -19,10 +19,9 @@ def plot_movie_per_genre(movies: pd.DataFrame, output_folder: Path, show: bool =
     plt.xticks(rotation=45, ha="right")
     plt.tight_layout()
     plt.savefig(output_folder / "movie_per_genre.png")
-    plt.close()
-
     if show:
         plt.show()
+    plt.close()
 
 
 def keep_only_rated_movies(movies: pd.DataFrame, ratings: pd.DataFrame, data_folder: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
