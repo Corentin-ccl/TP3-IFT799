@@ -23,7 +23,7 @@ def main():
     evaluate_predictions(
         y_true=ratings_test["rating"].to_numpy(),
         y_pred=y_pred_cf,
-        model_name="User Based CF"
+        model_name="User Based CF",
         fallback_rate=cf_model.fallback_rate
     )
 
