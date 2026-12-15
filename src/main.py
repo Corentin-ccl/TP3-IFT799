@@ -19,7 +19,7 @@ def main():
     cf_model = UserBasedCF(k=10, min_common=5)
     cf_model.fit(ratings_train)
 
-    y_pred_cf = cf_model.predict(ratings_test)
+    y_pred_cf = cf_model.predict(ratings_test, verbose=True)
     evaluate_predictions(
         y_true=ratings_test["rating"].to_numpy(),
         y_pred=y_pred_cf,

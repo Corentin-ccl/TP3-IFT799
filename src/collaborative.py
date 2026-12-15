@@ -47,7 +47,7 @@ class UserBasedCF:
 
         denom = np.sqrt(sum_sq_u * sum_sq_v)
 
-        sims = np.where(denom > 0 & (common >= self.min_common), num / denom, np.nan)
+        sims = np.where((denom > 0) & (common >= self.min_common), num / denom, np.nan)
         sims = np.clip(sims, -1.0, 1.0)
         sims[user_idx] = np.nan
 
