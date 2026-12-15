@@ -1,5 +1,7 @@
 from pathlib import Path
 
+from src.collaborative import UserBasedCF
+from src.evaluation import evaluate_predictions
 from src.features import build_content_matrix, build_user_profile
 from src.preprocessing import load_and_preprocess_data
 
@@ -13,6 +15,17 @@ def main():
 
     C = build_content_matrix(movies)
     P = build_user_profile(ratings_train, C)
+
+    cf_model = UserBasedCF(k=10, min_common=5)
+    cf_model.fit(ratings_train)
+
+    y_pred_cf = cf_model.predict(ratings_test)
+    evaluate_predictions(
+        y_true=ratings_test["rating"].to_numpy(),
+        y_pred=y_pred_cf,
+        model_name="User Based CF"
+        fallback_rate=cf_model.fallback_rate
+    )
 
 
 if __name__ == "__main__":
